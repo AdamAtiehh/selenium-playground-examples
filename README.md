@@ -62,69 +62,6 @@ driver.quit()
 
 ------------------------------------------------------------------------
 
-## 📝 Examples
-
-### 🔎 Working with Search Bars
-
-``` python
-search1 = driver.find_elements(By.NAME, "SearchDualList")[0]
-search1.send_keys("Test")
-```
-
-### 📋 Handling Lists
-
-``` python
-containers = driver.find_elements(By.CSS_SELECTOR, "div.well")
-items = containers[0].find_elements(By.CSS_SELECTOR, "li.list-group-item")
-for item in items:
-    print(item.text)
-    item.click()
-```
-
-### 🖱️ Right Click (Context Menu)
-
-``` python
-from selenium.webdriver.common.action_chains import ActionChains
-
-div_click = driver.find_element(By.ID, 'hot-spot')
-actions = ActionChains(driver)
-actions.context_click(div_click).perform()
-
-alert = driver.switch_to.alert
-print(alert.text)
-alert.accept()
-```
-
-### 🖼️ Handling Broken Images
-
-``` python
-broken_images = driver.find_elements(By.CSS_SELECTOR, 'img[src="abcd.jpg"]')
-driver.execute_script("arguments[0].setAttribute('alt', 'Placeholder text')", broken_images[0])
-```
-
-### ⏳ Waits
-
-``` python
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-
-element = WebDriverWait(driver, 10).until(
-    EC.presence_of_element_located((By.ID, "myElement"))
-)
-```
-
-------------------------------------------------------------------------
-
-## 🎯 Why This Repo?
-
-This repo is **friendly for beginners** who want to learn Selenium
-without being overwhelmed.\
-Each example is tested on **LambdaTest Selenium Playground** for easy
-reproducibility.
-
-------------------------------------------------------------------------
-
 ## 📌 Resources
 
 -   [Selenium Docs](https://www.selenium.dev/documentation/)
@@ -132,12 +69,6 @@ reproducibility.
     Playground](https://www.lambdatest.com/selenium-playground/)
 -   [WebDriver Manager for
     Python](https://github.com/SergeyPirogov/webdriver_manager)
-
-------------------------------------------------------------------------
-
-## 💡 Contribute
-
-Feel free to fork and add more Selenium examples 🚀
 
 ------------------------------------------------------------------------
 
